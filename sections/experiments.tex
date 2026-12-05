@@ -510,16 +510,396 @@ Twin 2K Summary & 8.1800 & 6.5081 & 3.1781 & 6.2720 \\
 \end{minipage}
 \end{table}
 
-% HypoGeniC reference scores supplied by author; additional datasets: AITA=9.0553, News=6.0762.
-% Dataset comparison: memory ON.
+% Table 13: Zero-shot results, grouped by model and memory condition.
 \begin{table}[H]
 \centering
-\refstepcounter{table}
+\caption{Zero-shot results for Qwen3.8 (27B), Gemma 4 (31B), GLM 5.3 Flash, Claude Haiku 5.5, GPT 6 Luna, and DeepSeek V4 Flash. The dataset schema was provided without data samples. With memory ON, previously retained hypotheses were passed to subsequent generation steps; with memory OFF, they were not.}
+\label{tab:zero-shot-results}
+\label{tab:qwen-zero-shot-seed42-on}
+\textbf{Qwen3.8 (27B) --- Zero-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & \textbf{7.2583} &  & \textbf{5.7180} &  & \textbf{4.7507} &  & 4.9975 &  & 4.9607 &  & 6.1112 &  \\
+Self-Refine & 7.0697 &  & 5.1965 &  & 3.7366 &  & \textbf{6.3374} &  & 5.1801 &  & \textbf{6.6320} &  \\
+Homo MAD & 5.1346 &  & 3.5908 &  & 3.2343 &  & 3.8736 &  & 6.3430 &  & 6.1503 &  \\
+Hetero MAD & 3.8895 &  & 3.9654 &  & 2.8833 &  & 5.6923 &  & 5.4984 &  & 6.3474 &  \\
+Creative MAD & 5.9360 &  & 5.7032 &  & 4.6615 &  & 5.9562 &  & \textbf{7.0133} &  & 6.2117 &  \\
+Voting & 6.4382 &  & 4.5702 &  & 3.7157 &  & 5.2272 &  & 5.6901 &  & 4.9812 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:qwen-zero-shot-seed42-off}
+\textbf{Qwen3.8 (27B) --- Zero-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 4.5383 &  & 5.7393 &  & 5.4046 &  & 6.3363 &  & 5.4047 &  & 4.0604 &  \\
+Self-Refine & 5.9338 &  & 4.8716 &  & 4.9470 &  & 7.1268 &  & 5.3464 &  & 3.5482 &  \\
+Homo MAD & 6.2277 &  & 5.3643 &  & 4.5975 &  & 6.6892 &  & 5.4092 &  & 4.1125 &  \\
+Hetero MAD & 5.3453 &  & 5.0703 &  & 4.6113 &  & 5.9573 &  & 5.2161 &  & 3.6514 &  \\
+Creative MAD & \textbf{7.5055} &  & \textbf{6.2158} &  & \textbf{5.7998} &  & \textbf{7.7222} &  & \textbf{6.8167} &  & \textbf{4.3606} &  \\
+Voting & 4.9739 &  & 5.2882 &  & 5.3086 &  & 6.7399 &  & 5.4431 &  & 3.3013 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:gemma-zero-shot-seed42-on}
+\textbf{Gemma 4 (31B) --- Zero-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & \textbf{4.8684} &  & 4.2360 &  & 3.4228 &  & 3.8150 &  & 5.0382 &  & 5.3361 &  \\
+Self-Refine & 4.2115 &  & \textbf{5.7921} &  & 3.1386 &  & \textbf{4.8462} &  & 4.4680 &  & 6.1169 &  \\
+Homo MAD & 3.3961 &  & 4.2765 &  & 2.3956 &  & 2.7005 &  & 4.4976 &  & 6.2220 &  \\
+Hetero MAD & 3.4064 &  & 4.7288 &  & 1.8693 &  & 3.5199 &  & 4.5717 &  & 6.1913 &  \\
+Creative MAD & 3.3215 &  & 4.7238 &  & \textbf{3.7945} &  & 3.1282 &  & \textbf{5.1542} &  & \textbf{6.9656} &  \\
+Voting & 2.1373 &  & 4.9313 &  & 2.7277 &  & 3.6266 &  & 4.1303 &  & 5.8046 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:gemma-zero-shot-seed42-off}
+\textbf{Gemma 4 (31B) --- Zero-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & \textbf{3.4947} &  & 1.9942 &  & 3.4577 &  & 3.1198 &  & 1.7578 &  & 1.3863 &  \\
+Self-Refine & 3.0851 &  & 3.1373 &  & 3.1970 &  & 2.7272 &  & 1.9786 &  & 2.4635 &  \\
+Homo MAD & 1.7169 &  & 2.0445 &  & 2.2783 &  & 2.6846 &  & 2.3772 &  & 2.5556 &  \\
+Hetero MAD & 2.0374 &  & 1.8031 &  & 2.1960 &  & 2.6616 &  & 2.6065 &  & 2.4802 &  \\
+Creative MAD & 2.4776 &  & \textbf{3.7904} &  & \textbf{3.9807} &  & \textbf{3.5298} &  & \textbf{3.7974} &  & \textbf{2.9711} &  \\
+Voting & 1.9907 &  & 1.4446 &  & 2.1861 &  & 2.2781 &  & 2.2138 &  & 1.8686 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+% GLM zero-shot: author-reported completed banks, seed 42.
+% Source: glm53_zero_shot_seed42_20261201_191715_3065082/baselines/vendi_completed_20261201_212313
+\begin{table}[H]
+\centering
+\label{tab:glm53-zero-shot-seed42-on}
+\textbf{GLM 5.3 Flash --- Zero-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & \textbf{5.1368} &  & 3.6472 &  & 3.7163 &  & 5.7547 &  & 4.9316 &  & 7.5747 & \\
+Self-Refine & 3.3505 &  & 6.4559 &  & 3.3598 &  & \textbf{7.2298} &  & \textbf{6.1869} &  & \textbf{7.8430} & \\
+Homo MAD & 2.1602 &  & 5.6660 &  & 3.7479 &  & 5.2591 &  & 5.2276 &  & 7.5886 & \\
+Hetero MAD & 2.6724 &  & 6.0347 &  & 3.1020 &  & 4.5416 &  & 6.0077 &  & 6.5345 & \\
+Creative MAD & 4.2854 &  & 6.2655 &  & \textbf{4.5508} &  & 6.0267 &  & 4.2249 &  & 7.7082 & \\
+Voting & 3.2109 &  & \textbf{6.4869} &  & 3.6005 &  & 6.4749 &  & 4.5281 &  & 7.0846 & \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:glm53-zero-shot-seed42-off}
+\textbf{GLM 5.3 Flash --- Zero-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 4.0388 &  & 4.0813 &  & 3.8310 &  & 4.3259 &  & 3.3319 &  & 1.6951 & \\
+Self-Refine & \textbf{4.3643} &  & 4.9017 &  & 3.5209 &  & 4.2800 &  & 3.8957 &  & 2.2002 & \\
+Homo MAD & 3.3174 &  & \textbf{5.2700} &  & 3.7546 &  & 5.5270 &  & \textbf{4.7862} &  & 5.3459 & \\
+Hetero MAD & 3.3381 &  & 4.3954 &  & 3.4614 &  & 4.6788 &  & 4.7239 &  & 4.7362 & \\
+Creative MAD & 4.2042 &  & 5.2615 &  & \textbf{4.0598} &  & \textbf{5.6184} &  & 4.7380 &  & \textbf{5.5601} & \\
+Voting & 3.4013 &  & 3.7287 &  & 3.7211 &  & 3.4826 &  & 3.5638 &  & 1.9105 & \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+% Claude Haiku 5.5: author-reported zero-shot results, seed 42.
+\begin{table}[H]
+\centering
+\label{tab:haiku55-zero-shot-seed42-on}
+\textbf{Claude Haiku 5.5 --- Zero-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 3.7220 &  & 4.2993 &  & 2.2853 &  & 4.3308 &  & 3.3347 &  & 6.4499 &  \\
+Self-Refine & 4.4082 &  & 3.0999 &  & \textbf{3.3547} &  & 3.3829 &  & 4.0692 &  & 5.1621 &  \\
+Homo MAD & 3.7113 &  & 3.6309 &  & 2.8873 &  & 3.2457 &  & 3.9621 &  & 5.4550 &  \\
+Hetero MAD & 3.1982 &  & 3.1196 &  & 2.3361 &  & 3.9086 &  & 4.8222 &  & 5.9725 &  \\
+Creative MAD & 3.4993 &  & \textbf{4.6844} &  & 3.0326 &  & \textbf{4.7039} &  & \textbf{5.0366} &  & \textbf{6.6079} &  \\
+Voting & \textbf{4.7488} &  & 4.0747 &  & 2.4887 &  & 4.1933 &  & 3.4547 &  & 6.1092 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:haiku55-zero-shot-seed42-off}
+\textbf{Claude Haiku 5.5 --- Zero-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & \textbf{3.4993} &  & 1.5927 &  & 1.9623 &  & 3.8528 &  & 1.9000 &  & 2.2129 &  \\
+Self-Refine & 3.4643 &  & \textbf{4.6522} &  & \textbf{3.0748} &  & 4.5279 &  & 3.1510 &  & 2.5900 &  \\
+Homo MAD & 2.9918 &  & 2.4803 &  & 1.8438 &  & 3.6506 &  & 3.3722 &  & 2.8827 &  \\
+Hetero MAD & 2.8506 &  & 3.3093 &  & 2.5036 &  & 4.0107 &  & 4.0269 &  & 2.9551 &  \\
+Creative MAD & 3.1136 &  & 3.4977 &  & 2.6357 &  & \textbf{4.7478} &  & \textbf{4.5879} &  & \textbf{3.8587} &  \\
+Voting & 3.3727 &  & 2.0624 &  & 2.2211 &  & 3.9526 &  & 1.7414 &  & 2.3036 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+% GPT 6 Luna: author-reported zero-shot results, seed 42.
+\begin{table}[H]
+\centering
+\label{tab:gpt6-luna-zero-shot-seed42-on}
+\textbf{GPT 6 Luna --- Zero-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 3.7444 &  & \textbf{5.8237} &  & \textbf{4.0535} &  & 4.0359 &  & 3.3317 &  & \textbf{6.1301} &  \\
+Self-Refine & \textbf{5.9339} &  & 4.9194 &  & 2.8352 &  & 3.7739 &  & 3.1366 &  & 5.3699 &  \\
+Homo MAD & 4.2841 &  & 4.2711 &  & 3.8815 &  & \textbf{5.1713} &  & \textbf{5.5158} &  & 5.4637 &  \\
+Hetero MAD & 3.6999 &  & 4.5762 &  & 2.7318 &  & 4.0694 &  & 5.4695 &  & 5.4468 &  \\
+Creative MAD & 5.0986 &  & 3.2704 &  & 3.8174 &  & 3.9832 &  & 3.7158 &  & 5.6481 &  \\
+Voting & 4.1635 &  & 4.5304 &  & 4.0207 &  & 4.0222 &  & 3.9284 &  & 4.2681 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:gpt6-luna-zero-shot-seed42-off}
+\textbf{GPT 6 Luna --- Zero-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 3.3737 &  & 1.9242 &  & 2.4313 &  & 2.1509 &  & 2.1594 &  & 1.2286 &  \\
+Self-Refine & 3.8672 &  & 2.3837 &  & 3.4263 &  & 2.0536 &  & 2.3787 &  & 1.9103 &  \\
+Homo MAD & 3.7671 &  & 3.5472 &  & \textbf{3.9574} &  & 3.3947 &  & \textbf{4.6390} &  & \textbf{3.6708} &  \\
+Hetero MAD & 3.4798 &  & \textbf{4.3414} &  & 3.9377 &  & \textbf{3.9941} &  & 4.3945 &  & 3.4432 &  \\
+Creative MAD & \textbf{4.1718} &  & 3.8497 &  & 3.2663 &  & 3.0156 &  & 4.1693 &  & 3.1799 &  \\
+Voting & 2.6080 &  & 1.7473 &  & 2.5167 &  & 2.6089 &  & 2.7422 &  & 1.3331 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+% DeepSeek V4 Flash: author-reported zero-shot results, seed 42.
+\begin{table}[H]
+\centering
+\label{tab:deepseek-v4-flash-zero-shot-seed42-on}
+\textbf{DeepSeek V4 Flash --- Zero-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 4.3427 &  & 6.4073 &  & 2.9339 &  & 4.7099 &  & 4.4399 &  & 5.4362 &  \\
+Self-Refine & \textbf{6.2108} &  & 5.9109 &  & \textbf{4.1586} &  & 4.3277 &  & 4.7475 &  & 6.3791 &  \\
+Homo MAD & 4.0234 &  & 5.9944 &  & 3.2943 &  & 4.4731 &  & 4.7584 &  & \textbf{6.7476} &  \\
+Hetero MAD & 4.7513 &  & 6.1298 &  & 2.5665 &  & \textbf{5.3863} &  & 4.3736 &  & 6.7168 &  \\
+Creative MAD & 5.6250 &  & 5.8763 &  & 3.9951 &  & 4.7057 &  & \textbf{4.9500} &  & 6.5697 &  \\
+Voting & 2.5800 &  & \textbf{6.7782} &  & 2.8594 &  & 5.2306 &  & 4.2877 &  & 5.7825 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:deepseek-v4-flash-zero-shot-seed42-off}
+\textbf{DeepSeek V4 Flash --- Zero-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 3.9965 &  & 3.2580 &  & 3.0777 &  & 4.0645 &  & 4.2663 &  & 2.2518 &  \\
+Self-Refine & 4.6510 &  & 4.1038 &  & 3.5520 &  & 4.9047 &  & 4.5417 &  & 2.1797 &  \\
+Homo MAD & 5.3469 &  & 3.3504 &  & 4.0799 &  & 4.6907 &  & 4.0079 &  & 3.4857 &  \\
+Hetero MAD & 5.6343 &  & 3.6736 &  & 3.6109 &  & 4.4976 &  & 4.3586 &  & 3.1585 &  \\
+Creative MAD & \textbf{6.4281} &  & \textbf{6.1966} &  & \textbf{5.3639} &  & \textbf{5.0778} &  & \textbf{6.1847} &  & \textbf{5.7939} &  \\
+Voting & 3.9749 &  & 3.2120 &  & 3.4568 &  & 4.6050 &  & 3.8184 &  & 1.7388 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+% Table 14: Few-shot results, grouped by model and memory condition.
+\begin{table}[H]
+\centering
+\caption{Few-shot results for Qwen3.8 (27B), Gemma 4 (31B), GLM 5.3 Flash, Claude Haiku 5.5, GPT 6 Luna, and DeepSeek V4 Flash. The dataset schema and five data samples were provided. With memory ON, previously retained hypotheses were passed to subsequent generation steps; with memory OFF, they were not.}
+\label{tab:few-shot-results}
 \label{tab:llm-vs-agentic}
 \label{tab:llm-vs-agentic-anthropic}
 \label{tab:llm-vs-agentic-cms}
 \label{tab:llm-vs-agentic-debate}
-\textbf{Memory ON}\par\smallskip
+\textbf{Qwen3.8 (27B) --- Few-shot --- Memory ON}\par\smallskip
 \label{tab:persuasion-vendi-memory-on}
 \begingroup
 \small
@@ -542,12 +922,12 @@ Mixture of Concepts & & & & & & & & & & & & \\
 \midrule[0.4pt]
 % AITA and News: seed 42 only (n_seeds=1); other dataset columns retain their existing results.
 Direct & 5.6498 &  & 6.9456 &  & 5.3447 &  & 7.4405 & & 8.1443 & & 6.0957 & \\
-ExperiGen & 7.3425 & 0.6349 & 6.0185 & & 3.6221 & & 4.6712 & & 6.3472 & 0.6045 & \textbf{7.9579} & 0.5878 \\
+ExperiGen & 7.3425 & \textbf{0.6349} & 6.0185 & & 3.6221 & & 4.6712 & & 6.3472 & \textbf{0.6045} & \textbf{7.9579} & \textbf{0.5878} \\
 Self-Refine & 6.1622 &  & 6.9400 &  & 5.4820 &  & 5.7427 & & 7.6303 & & 6.6062 & \\
 Homo MAD & 5.1484 &  & 6.0715 &  & 3.6228 &  & 4.1391 & & 6.0520 & & 5.7527 & \\
 % CMV Hetero MAD and Creative MAD: n_seeds=1.
-Hetero MAD & 4.7294 &  &  &  &  &  &  &  &  &  &  &  \\
-Creative MAD & 5.7827 &  &  &  &  &  &  &  &  &  &  &  \\
+Hetero MAD & 4.7295 &  & 4.9373 &  & 2.5002 &  & 3.9149 &  & 5.5643 &  & 4.7753 & \\
+Creative MAD & 5.7827 &  & 6.8764 &  & 3.3276 &  & 5.0437 &  & 7.2285 &  & 5.9849 & \\
 Voting & 5.0327 &  & 6.9353 &  & 4.3108 &  & 4.6511 & & 5.8009 & & 6.6390 & \\
 HypoGeniC & \textbf{8.0840} & & \textbf{7.4787} & & \textbf{8.2744} & & \textbf{9.5197} & & \textbf{11.0586} & & 6.6848 & \\
 \bottomrule[0.8pt]
@@ -557,12 +937,9 @@ HypoGeniC & \textbf{8.0840} & & \textbf{7.4787} & & \textbf{8.2744} & & \textbf{
 \endgroup
 \end{table}
 
-
-% Dataset comparison: memory OFF.
 \begin{table}[H]
 \centering
-\refstepcounter{table}
-\textbf{Memory OFF}\par\smallskip
+\textbf{Qwen3.8 (27B) --- Few-shot --- Memory OFF}\par\smallskip
 \label{tab:persuasion-vendi-memory-off}
 \begingroup
 \small
@@ -588,8 +965,8 @@ Direct & 5.1402 &  & 5.3175 &  & 3.3840 &  & 6.0564 & & 10.3154 & & 7.0872 & \\
 Self-Refine & 5.3161 &  & 4.3078 &  & 4.0020 &  & 5.7370 & & 6.0398 & & \textbf{7.4907} & \\
 Homo MAD & 4.2104 &  & 4.6657 &  & 3.5036 &  & 5.2762 & & 5.5694 & & 5.4209 & \\
 % CMV Hetero MAD and Creative MAD: n_seeds=1.
-Hetero MAD & 3.9035 &  &  &  &  &  &  &  &  &  &  &  \\
-Creative MAD & 4.1980 &  &  &  &  &  &  &  &  &  &  &  \\
+Hetero MAD & 3.9028 &  & 4.1641 &  & 3.4976 &  & 5.0555 &  & 5.6287 &  & 4.8371 & \\
+Creative MAD & 4.1979 &  & 5.5572 &  & 4.6415 &  & 6.5044 &  & 5.9710 &  & 5.5241 & \\
 Voting & 3.5899 &  & 4.6359 &  & 2.3340 &  & 4.9678 & & 6.1591 & & 4.9981 & \\
 HypoGeniC & \textbf{8.0840} & & \textbf{7.4787} & & \textbf{8.2744} & & \textbf{9.5197} & & \textbf{11.0586} & & 6.6848 & \\
 \bottomrule[0.8pt]
@@ -598,13 +975,329 @@ HypoGeniC & \textbf{8.0840} & & \textbf{7.4787} & & \textbf{8.2744} & & \textbf{
 \endgroup
 \end{table}
 
-
-
-
-% Table 14: paired Vendi and ROC-AUC columns; CMV, No Persona.
 \begin{table}[H]
 \centering
-\refstepcounter{table}
+\label{tab:gemma4-31b-memory-on}
+\textbf{Gemma 4 (31B) --- Few-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 3.9454 &  & 6.2776 &  & 4.9947 &  & 4.6442 &  & 4.3250 &  & 5.6640 &  \\
+Self-Refine & 4.3900 &  & \textbf{7.1358} &  & 3.6899 &  & 4.4881 &  & \textbf{5.2993} &  & 5.8804 &  \\
+Homo MAD & 4.5425 &  & 6.6427 &  & 3.6790 &  & 3.9385 &  & 4.5621 &  & 6.1460 &  \\
+Hetero MAD & 4.5271 &  & 6.6392 &  & 3.5500 &  & 3.8374 &  & 4.8632 &  & 5.8750 &  \\
+Creative MAD & 4.4807 &  & 6.4780 &  & 4.5859 &  & 3.7894 &  & 4.0200 &  & \textbf{6.4988} &  \\
+Voting & 4.2998 &  & 6.5117 &  & 4.8572 &  & 4.9121 &  & 5.1745 &  & 5.5810 &  \\
+HypoGeniC & \textbf{5.3796} &  & 5.6019 &  & \textbf{6.2806} &  & \textbf{5.5723} &  & 5.2886 &  & 5.3331 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+One seed per reported result. HypoGeniC is a shared reference in both tables; no separate memory ON/OFF result was supplied.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:gemma4-31b-memory-off}
+\textbf{Gemma 4 (31B) --- Few-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 1.8243 &  & 2.5131 &  & 2.0071 &  & 1.2396 &  & 1.9104 &  & 1.6747 &  \\
+Self-Refine & 1.5615 &  & 2.2472 &  & 2.0484 &  & 1.5814 &  & 2.7667 &  & 1.4999 &  \\
+Homo MAD & 2.5373 &  & 2.4739 &  & 2.8278 &  & 2.1259 &  & 3.7333 &  & 1.9978 &  \\
+Hetero MAD & 3.4247 &  & 2.4344 &  & 2.4462 &  & 2.1449 &  & 3.2054 &  & 2.6270 &  \\
+Creative MAD & 4.3202 &  & 2.7634 &  & 2.6415 &  & 3.8424 &  & 3.5887 &  & 2.4502 &  \\
+Voting & 1.5590 &  & 2.8904 &  & 2.2386 &  & 1.3493 &  & 2.6870 &  & 1.6283 &  \\
+HypoGeniC & \textbf{5.3796} &  & \textbf{5.6019} &  & \textbf{6.2806} &  & \textbf{5.5723} &  & \textbf{5.2886} &  & \textbf{5.3331} &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+One seed per reported result. HypoGeniC is a shared reference in both tables; no separate memory ON/OFF result was supplied.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:glm53-flash-memory-on}
+\textbf{GLM 5.3 Flash --- Few-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 6.5219 &  & 7.3877 &  & 4.5957 &  & \textbf{7.2599} &  & 6.6977 &  & 6.7543 & \\
+Self-Refine & 6.6379 &  & 8.1299 &  & 5.8984 &  & 5.6347 &  & 5.8610 &  & \textbf{7.5836} & \\
+Homo MAD & 4.1101 &  & 7.1355 &  & 4.1320 &  & 4.4657 &  & 4.6354 &  & 7.0274 & \\
+Hetero MAD & 4.8383 &  & 6.6933 &  & 4.1730 &  & 5.6505 &  & 5.3363 &  & 7.3988 & \\
+Creative MAD & 6.1265 &  & 6.5878 &  & 5.1302 &  & 5.2738 &  & 5.4877 &  & 7.1448 & \\
+Voting & 4.8113 &  & 6.8055 &  & 5.1481 &  & 5.7995 &  & 5.6779 &  & 7.1121 & \\
+HypoGeniC & \textbf{9.1333} &  & \textbf{8.1485} &  & \textbf{6.9757} &  & 7.1174 &  & \textbf{8.2327} &  & 5.6522 & \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; 30 hypotheses per bank. HypoGeniC is a shared reference in both memory panels.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:glm53-flash-memory-off}
+\textbf{GLM 5.3 Flash --- Few-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 4.3782 &  & 6.0112 &  & 2.5262 &  & 5.7652 &  & 5.4295 &  & 3.8259 & \\
+Self-Refine & 3.5495 &  & 5.6398 &  & 4.2045 &  & 4.8498 &  & 4.3353 &  & 4.4004 & \\
+Homo MAD & 3.2701 &  & 5.0804 &  & 3.8814 &  & 5.5887 &  & 4.9705 &  & 4.9472 & \\
+Hetero MAD & 3.0746 &  & 4.2830 &  & 3.4857 &  & 4.7654 &  & 5.4750 &  & 4.8458 & \\
+Creative MAD & 4.4889 &  & 5.4654 &  & 4.5087 &  & 6.6053 &  & 5.1835 &  & 4.7889 & \\
+Voting & 3.7080 &  & 4.6419 &  & 3.5583 &  & 4.7959 &  & 3.8439 &  & 3.2238 & \\
+HypoGeniC & \textbf{9.1333} &  & \textbf{8.1485} &  & \textbf{6.9757} &  & \textbf{7.1174} &  & \textbf{8.2327} &  & \textbf{5.6522} & \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; 30 hypotheses per bank. HypoGeniC is a shared reference in both memory panels.
+\end{minipage}
+\endgroup
+\end{table}
+
+% Claude Haiku 5.5: author-reported few-shot results, seed 42.
+\begin{table}[H]
+\centering
+\label{tab:haiku55-few-shot-seed42-on}
+\textbf{Claude Haiku 5.5 --- Few-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 4.5780 &  & 6.0464 &  & 3.9677 &  & 5.1896 &  & 3.8582 &  & 4.6849 & \\
+Self-Refine & 4.4960 &  & 5.0811 &  & 4.0077 &  & 5.4010 &  & 3.5201 &  & 5.8304 & \\
+Homo MAD & 4.7654 &  & 4.7440 &  & 4.1576 &  & 5.3237 &  & 4.4957 &  & 5.8015 & \\
+Hetero MAD & \textbf{5.1846} &  & 5.3694 &  & 2.9787 &  & 4.7444 &  & 4.2433 &  & 5.1308 & \\
+Creative MAD & 5.0964 &  & \textbf{6.1316} &  & 3.3128 &  & \textbf{5.6634} &  & \textbf{4.7972} &  & \textbf{6.4204} & \\
+Voting & 4.9751 &  & 5.8591 &  & 3.5715 &  & 4.7775 &  & 4.2309 &  & 5.6294 & \\
+HypoGeniC & 4.5986 &  & 5.3015 &  & \textbf{5.3064} &  & 4.8898 &  & 4.6724 &  & 5.1627 & \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed. HypoGeniC is a shared reference in both memory panels.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:haiku55-few-shot-seed42-off}
+\textbf{Claude Haiku 5.5 --- Few-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 3.7037 &  & 3.4187 &  & 1.4257 &  & 3.0889 &  & 3.1415 &  & 2.4609 & \\
+Self-Refine & 3.8081 &  & 4.9966 &  & 2.3917 &  & 4.0614 &  & 4.3356 &  & 3.8235 & \\
+Homo MAD & 4.4444 &  & 5.0235 &  & 3.2387 &  & 3.5090 &  & 4.4551 &  & 4.1369 & \\
+Hetero MAD & 4.4993 &  & 4.4125 &  & 2.7828 &  & 3.1085 &  & 4.2550 &  & 3.5139 & \\
+Creative MAD & \textbf{4.8878} &  & 5.2584 &  & 3.9160 &  & \textbf{4.9223} &  & 4.5192 &  & \textbf{5.5276} & \\
+Voting & 4.2406 &  & 3.1813 &  & 1.4595 &  & 3.1512 &  & 3.5407 &  & 2.5342 & \\
+HypoGeniC & 4.5986 &  & \textbf{5.3015} &  & \textbf{5.3064} &  & 4.8898 &  & \textbf{4.6724} &  & 5.1627 & \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed. HypoGeniC is a shared reference in both memory panels.
+\end{minipage}
+\endgroup
+\end{table}
+
+% GPT 6 Luna: author-reported few-shot results, seed 42.
+\begin{table}[H]
+\centering
+\label{tab:gpt6-luna-few-shot-seed42-on}
+\textbf{GPT 6 Luna --- Few-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 4.9913 &  & \textbf{6.7418} &  & 4.1736 &  & 4.7262 &  & 4.9141 &  & \textbf{6.5529} &  \\
+Self-Refine & 4.8707 &  & 5.8479 &  & 3.5614 &  & \textbf{5.6031} &  & 4.3433 &  & 6.1596 &  \\
+Homo MAD & \textbf{5.1888} &  & 6.2372 &  & 3.8742 &  & 3.4884 &  & \textbf{5.3587} &  & 6.2743 &  \\
+Hetero MAD & 3.4924 &  & 5.5195 &  & 4.3443 &  & 2.7572 &  & 3.7261 &  & 4.3344 &  \\
+Creative MAD & 3.4343 &  & 5.5026 &  & 3.8710 &  & 3.6328 &  & 3.3629 &  & 3.8189 &  \\
+Voting & 4.4919 &  & 5.5531 &  & \textbf{4.8297} &  & 5.0373 &  & 4.5866 &  & 4.9190 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:gpt6-luna-few-shot-seed42-off}
+\textbf{GPT 6 Luna --- Few-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 2.7833 &  & 2.7200 &  & 3.1726 &  & 3.2099 &  & 2.6969 &  & 1.8955 &  \\
+Self-Refine & 3.7845 &  & 2.6386 &  & 3.2194 &  & 2.7959 &  & 3.0084 &  & 2.0760 &  \\
+Homo MAD & \textbf{4.1415} &  & 3.6363 &  & 2.8265 &  & 2.1025 &  & 3.8680 &  & 2.2417 &  \\
+Hetero MAD & 3.5298 &  & 3.7133 &  & 2.7684 &  & 2.3565 &  & 3.9896 &  & 3.3042 &  \\
+Creative MAD & 3.4043 &  & \textbf{4.3927} &  & \textbf{3.8370} &  & \textbf{3.2861} &  & \textbf{4.0224} &  & \textbf{3.7472} &  \\
+Voting & 3.2596 &  & 2.8822 &  & 2.5868 &  & 2.7197 &  & 3.5988 &  & 1.9178 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+% DeepSeek V4 Flash: author-reported few-shot results, seed 42.
+\begin{table}[H]
+\centering
+\label{tab:deepseek-v4-flash-few-shot-seed42-on}
+\textbf{DeepSeek V4 Flash --- Few-shot --- Memory ON}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & 5.5665 &  & 6.5326 &  & 4.8721 &  & 6.3024 &  & 4.5595 &  & 5.7539 &  \\
+Self-Refine & 4.9488 &  & 6.1324 &  & \textbf{4.9509} &  & 6.1882 &  & 4.6905 &  & 5.8036 &  \\
+Homo MAD & 5.6028 &  & \textbf{7.6193} &  & 4.6148 &  & 5.3757 &  & 3.8194 &  & 5.8103 &  \\
+Hetero MAD & 5.7314 &  & 6.7783 &  & 4.1661 &  & 5.8177 &  & 4.2973 &  & 6.0818 &  \\
+Creative MAD & 4.5349 &  & 6.8631 &  & 3.7332 &  & \textbf{6.5616} &  & \textbf{5.2782} &  & \textbf{6.3998} &  \\
+Voting & \textbf{6.1157} &  & 6.1440 &  & 4.5728 &  & 5.1601 &  & 4.4525 &  & 5.8472 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\label{tab:deepseek-v4-flash-few-shot-seed42-off}
+\textbf{DeepSeek V4 Flash --- Few-shot --- Memory OFF}\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule[0.8pt]
+\textbf{Method} & \multicolumn{2}{c}{\textbf{CMV}} & \multicolumn{2}{c}{\textbf{Anthropic}} & \multicolumn{2}{c}{\textbf{CMS}} & \multicolumn{2}{c}{\textbf{DEBATE}} & \multicolumn{2}{c}{\textbf{AITA}} & \multicolumn{2}{c}{\textbf{News}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+& Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ & Vendi $\uparrow$ & ROC-AUC $\uparrow$ \\
+\midrule[0.4pt]
+Direct & \textbf{5.5519} &  & 6.0018 &  & 4.7046 &  & \textbf{6.2314} &  & 4.1792 &  & 3.9223 &  \\
+Self-Refine & 5.0171 &  & 5.5177 &  & 5.0740 &  & 5.8805 &  & \textbf{4.9979} &  & 3.6667 &  \\
+Homo MAD & 5.1431 &  & 4.8557 &  & 4.2115 &  & 5.9881 &  & 4.1260 &  & 4.0547 &  \\
+Hetero MAD & 4.7828 &  & 4.2407 &  & 3.8052 &  & 5.4288 &  & 3.9503 &  & 3.6422 &  \\
+Creative MAD & 5.0044 &  & \textbf{6.1084} &  & \textbf{5.2640} &  & 5.9396 &  & 4.7346 &  & \textbf{4.0774} &  \\
+Voting & 4.9984 &  & 4.1211 &  & 3.1045 &  & 5.9661 &  & 4.1274 &  & 3.2762 &  \\
+\bottomrule[0.8pt]
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+Seed 42; one reported seed.
+\end{minipage}
+\endgroup
+\end{table}
+
+% Table 15: Model comparison.
+\begin{table}[H]
+\centering
+\caption{Comparison of LLM and agentic methods across models on CMV.}
 \label{tab:methods-by-model}
 \begingroup
 \small
@@ -632,11 +1325,10 @@ HypoGeniC & \textbf{8.0840} & & \textbf{7.4787} & & \textbf{8.2744} & & \textbf{
 \endgroup
 \end{table}
 
-% Table 15: temperature sweep; values from the completed CMV No Persona run.
-% Source: logs/temperature_ff_20261117_004333/vendi/temperature_summary.csv on the GPU machine.
+% Table 16: Temperature sweep.
 \begin{table}[H]
 \centering
-\refstepcounter{table}
+\caption{Effect of temperature on Vendi score for CMV without personas.}
 \label{tab:temperature-ff-cmv-no-persona}
 \small
 \setlength{\tabcolsep}{14pt}
@@ -654,4 +1346,3 @@ HypoGeniC & \textbf{8.0840} & & \textbf{7.4787} & & \textbf{8.2744} & & \textbf{
 \bottomrule
 \end{tabular}
 \end{table}
-    
