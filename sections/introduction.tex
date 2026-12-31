@@ -89,7 +89,16 @@ https://arxiv.org/pdf/2504.05228
 \item Claude can write features and all.. say if for 200 it gives 300 features only few will be unique. Break it with constructs code and write deduplication. \item Claude will convert everyt hyp into a program, now the features will be a json where you'll have [feature + prompt (could be NA) and code which can also be NA] and class (primary/secondary). Now for n Hypotheses we'll have n' features and here we'll do deduplication of features before annotation and extract their accuracy..
 \item Edge Cases: How will it handle emotional vs highly emotional density..1.) It ignores very high and keeps emotional for both now if prompt goes into deduplication and both match then it's obviously an error. 2.) Right case could be a scale, LLM Judge.
 \item Keep Diversity and SSH (statistically significant Hypotheses)\textbf{}
-\section{Methodology}
+\item PS: Diversity and Success of Hypotheses by different generation systems but current methods eval success and diversity of ideas only in feasibility by empirical sciences we eval their success and observe the diversity of current hypotheses genration systems collapses in data driven sciences.
+\item finding: check LLM benchmarks and why a is better than B is it because of close/open source or any speciality.
+\item data scaling, data's internals 
+\item repeat 300 5 times for CI and extend it to 1000
+\item search for creativity and novelty 
+benchmarks
+\item Run experigen without the analyst
+\item 1st table: zero vs few vs full with data grouping
+\item 2nd table unions -> data mixes how it drives entropy
+\item cd llm on 300 onesl\section{Methodology}
 \begin{enumerate}
     \item We start with selecting the baselines, first would be zero shot llm (no persona), second would be cmv aligned demographics,third cluster summary from the cmv dataset and two twin 2k baselines where in one we use demographics only and 2nd is more detailed with salary, religious belief, family size, etc.
     \item Now as an input we pass a dataset, the personas and we initialize our memory bank (t) which at this stage is empty
@@ -103,6 +112,12 @@ https://arxiv.org/pdf/2504.05228
 \centering
 \includegraphics[width=1.2\linewidth]{figures/meth.png}
 \label{fig:vendi plot}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/hypothesis_generation_pipeline.png}
+\caption{Hypothesis generation and evaluation pipeline.}
+\label{fig:hypothesis-generation-pipeline}
 \end{figure}
 \end{enumerate}
 \section {Our contributions}
